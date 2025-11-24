@@ -179,12 +179,18 @@ CODE_CONFIG = {
 }
 
 
-def get_chat_completion_params():
+def get_chat_completion_params(include_none=False):
     """
     Returns a dictionary of all chat completion parameters.
     Use this function to get the current configuration.
+
+    Args:
+        include_none: If False (default), filters out parameters with None values
+
+    Returns:
+        Dictionary of parameters ready to unpack with **params
     """
-    return {
+    params = {
         "model": MODEL,
         "temperature": TEMPERATURE,
         "max_tokens": MAX_TOKENS,
@@ -203,6 +209,12 @@ def get_chat_completion_params():
         "tool_choice": TOOL_CHOICE,
         "response_format": RESPONSE_FORMAT,
     }
+
+    # Filter out None values unless explicitly requested
+    if not include_none:
+        params = {k: v for k, v in params.items() if v is not None}
+
+    return params
 
 
 def get_preset_config(preset_name):
